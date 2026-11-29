@@ -330,7 +330,7 @@ class Y86Simulator:
         - 其它默认情况：PC 顺序更新为下一条指令的地址 (valP)。
         """
         # TODO: 请在此处实现 PC 更新逻辑
-     if self.STAT != AOK:
+        if self.STAT != AOK:
             return
             
         if self.icode == I_CALL:
