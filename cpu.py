@@ -133,7 +133,7 @@ class Y86Simulator:
         need_reg = False
         need_valC = False
         
-        if self.icode in (I_RRMOVQ, I_RMMOVQ, I_MRMOVQ, I_ALU, I_PUSHQ, I_POPQ):
+        if self.icode in (I_RRMOVQ, I_IRMOVQ, I_RMMOVQ, I_MRMOVQ, I_ALU, I_PUSHQ, I_POPQ):
             need_reg = True
         if self.icode in (I_IRMOVQ, I_RMMOVQ, I_MRMOVQ, I_JMP, I_CALL):
             need_valC = True   
@@ -216,7 +216,10 @@ class Y86Simulator:
         elif self.icode in (I_RMMOVQ, I_MRMOVQ):
             aluA = self.valC
             aluB = self.valB
-        elif self.icode in (I_RRMOVQ, I_ALU):
+        elif self.icode == I_RRMOVQ:
+            aluA = self.valA
+            aluB = 0
+        elif self.icode == I_ALU:
             aluA = self.valA
             aluB = self.valB
         elif self.icode in (I_CALL, I_PUSHQ):
